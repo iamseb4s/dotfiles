@@ -1,6 +1,7 @@
 import { Plugin } from "@opencode/plugin";
-import { userInfo } from "os";
-import { basename } from "path";
+import { userInfo, homedir } from "os";
+import { basename, join } from "path";
+import { readFileSync } from "fs";
 import { randomBytes } from "crypto";
 
 // mem0-lan: opencode v2 plugin for the self-hosted mem0 server on the LAN.
@@ -8,8 +9,12 @@ import { randomBytes } from "crypto";
 // GET/PUT/DELETE /memories. Zero dependencies beyond @opencode/plugin,
 // global fetch only.
 //
-// Required env (export in ~/.zshrc.local, never commit values):
+// API key (never commit values):
 //   MEM0_API_KEY  per-machine key (m0sk_...) created in the dashboard
+// The plugin reads it from ~/.zshrc.local first (single source of truth, so
+// the desktop app works without launchctl or a shell), then from the process
+// env. The file is re-read on every call, so rotating the key there takes
+// effect without restarting OpenCode.
 // Optional env:
 //   MEM0_HOST     default https://mem0-api.iamsebas.xyz (override per machine)
 //   MEM0_USER_ID  shared identity across machines, default = OS username
@@ -18,8 +23,33 @@ import { randomBytes } from "crypto";
 // Scopes: project (default: user + repo), session (+ run), global (user only).
 
 const MEM0_HOST = (process.env.MEM0_HOST || "https://mem0-api.iamsebas.xyz").replace(/\/$/, "");
-const MEM0_API_KEY = process.env.MEM0_API_KEY || "";
 const SESSION_ID = `ses_${Math.floor(Date.now() / 1000)}_${randomBytes(3).toString("hex")}`;
+const ZSHRC_LOCAL = join(homedir(), ".zshrc.local");
+
+// Parse `export MEM0_API_KEY="..."` from ~/.zshrc.local without executing it.
+// Handles unquoted values, single/double quotes and trailing comments.
+function keyFromZshrc(): string {
+  try {
+    for (const line of readFileSync(ZSHRC_LOCAL, "utf8").split(/\r?\n/)) {
+      const m = line.match(/^\s*(?:export\s+)?MEM0_API_KEY\s*=\s*(.*)$/);
+      if (!m) continue;
+      const rest = m[1].trim();
+      const quote = rest[0];
+      if (quote === '"' || quote === "'") {
+        const end = rest.indexOf(quote, 1);
+        if (end > 0) return rest.slice(1, end);
+      }
+      return rest.split(/\s+#/)[0].trim();
+    }
+  } catch {}
+  return "";
+}
+
+// File first so ~/.zshrc.local stays authoritative; env is a fallback for
+// machines that don't use that file.
+function apiKey(): string {
+  return keyFromZshrc() || process.env.MEM0_API_KEY || "";
+}
 
 function userId(): string {
   return process.env.MEM0_USER_ID || userInfo().username;
@@ -40,12 +70,13 @@ function scopeFilters(scope: string | undefined, directory?: string): Record<str
 }
 
 async function api(path: string, init?: RequestInit): Promise<any> {
-  if (!MEM0_API_KEY) {
-    throw new Error("MEM0_API_KEY is not set. Create a per-machine key in the mem0 dashboard and export it.");
+  const key = apiKey();
+  if (!key) {
+    throw new Error("MEM0_API_KEY is not set. Add it to ~/.zshrc.local (export MEM0_API_KEY=...) or the environment.");
   }
   const res = await fetch(`${MEM0_HOST}${path}`, {
     ...init,
-    headers: { "Content-Type": "application/json", "X-API-Key": MEM0_API_KEY, ...(init?.headers || {}) },
+    headers: { "Content-Type": "application/json", "X-API-Key": key, ...(init?.headers || {}) },
   });
   const text = await res.text();
   if (!res.ok) throw new Error(`mem0 ${res.status}: ${text.slice(0, 200)}`);
@@ -55,8 +86,8 @@ async function api(path: string, init?: RequestInit): Promise<any> {
 export default Plugin.define({
   id: "mem0-lan",
   async setup(ctx) {
-    if (!MEM0_API_KEY) {
-      console.log("[mem0-lan] MEM0_API_KEY not set. Memory tools will fail until it is exported.");
+    if (!apiKey()) {
+      console.log(`[mem0-lan] MEM0_API_KEY not found in ${ZSHRC_LOCAL} or env. Memory tools will fail until it is set.`);
     } else {
       console.log(`[mem0-lan] Connected to ${MEM0_HOST} as ${userId()} (session ${SESSION_ID}).`);
     }
