@@ -860,6 +860,7 @@ PERSONAL SNIPPETS
 /* Queue arriba de Lyrics (el contenedor del panel es flex column) */
 .sleek-npv-queue {
   order: 2 !important;
+  margin-top: -12px !important;
 }
 .sleek-npv-lyrics {
   order: 3 !important;
