@@ -778,6 +778,12 @@ input:checked ~ .x-toggle-indicatorWrapper .x-toggle-indicator {
   background-image: none !important;
 }
 
+/* extremos redondeados del track (barra y volumen) */
+[data-testid="playback-progressbar"] .x-progressBar-progressBarBg,
+[data-testid="volume-bar"] .x-progressBar-progressBarBg {
+  border-radius: 2px !important;
+}
+
 /* relleno con el color de Sleek */
 [data-testid="playback-progressbar"] .x-progressBar-fillColor {
   background-color: var(--spice-playback-bar) !important;
