@@ -762,10 +762,22 @@ input:checked ~ .x-toggle-indicatorWrapper .x-toggle-indicator {
   min-height: 4px !important;
   max-height: 4px !important;
 }
-[data-testid="playback-progressbar"] .progress-bar__slider {
+[data-testid="playback-progressbar"] .progress-bar__slider,
+[data-testid="progress-bar-handle"] {
   height: 12px !important;
   width: 12px !important;
+  background-color: var(--spice-subtext) !important;
 }
+
+/* capas: preview sutil y track oscuro (estado "ya casi") */
+[data-testid="playback-progressbar"] .x-progressBar-progressFillColor {
+  background-color: rgba(224, 222, 244, 0.15) !important;
+}
+[data-testid="playback-progressbar"] .x-progressBar-progressBarBg > div:not(.progress-bar__slider) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
 /* relleno con el color de Sleek */
 [data-testid="playback-progressbar"] .x-progressBar-fillColor {
   background-color: var(--spice-playback-bar) !important;
