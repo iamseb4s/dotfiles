@@ -778,6 +778,14 @@ input:checked ~ .x-toggle-indicatorWrapper .x-toggle-indicator {
   background-image: none !important;
 }
 
+/* djinfo: centrado vertical en el player bar */
+.dj-info-now-playing {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+}
+
 /* extremos redondeados del track (barra y volumen) */
 [data-testid="playback-progressbar"] .x-progressBar-progressBarBg,
 [data-testid="volume-bar"] .x-progressBar-progressBarBg {
