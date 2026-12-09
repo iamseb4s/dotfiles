@@ -188,7 +188,6 @@
     { "action": "shell", "resource": "find * -fls*", "effect": "ask" },
     { "action": "shell", "resource": "find * -ok*", "effect": "ask" }
   ],
-  "instructions": ["instructions/prefer-local-git.md"],
   "provider": {
     "google": {
       "options": {
