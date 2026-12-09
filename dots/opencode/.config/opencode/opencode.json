@@ -50,6 +50,7 @@
     { "action": "shell", "resource": "echo *", "effect": "allow" },
     { "action": "shell", "resource": "printf *", "effect": "allow" },
     { "action": "shell", "resource": "sed -n *", "effect": "allow" },
+    { "action": "shell", "resource": "sed *", "effect": "allow" },
     { "action": "shell", "resource": "cat *", "effect": "allow" },
     { "action": "shell", "resource": "wc *", "effect": "allow" },
     { "action": "shell", "resource": "file *", "effect": "allow" },
