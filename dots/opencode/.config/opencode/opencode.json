@@ -61,6 +61,7 @@
     { "action": "shell", "resource": "uname *", "effect": "allow" },
     { "action": "shell", "resource": "which *", "effect": "allow" },
     { "action": "shell", "resource": "fd *", "effect": "allow" },
+    { "action": "shell", "resource": "ss *", "effect": "allow" },
     { "action": "shell", "resource": "find *", "effect": "allow" },
     { "action": "shell", "resource": "diff *", "effect": "allow" },
     { "action": "shell", "resource": "jq *", "effect": "allow" },
