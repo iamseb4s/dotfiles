@@ -34,8 +34,11 @@ export default Plugin.define({
       if (CHAIN.test(cmd)) return;
       const m = cmd.match(GIT_C);
       if (!m) return;
-      event.cwd = stripQuotes(m[1]);
-      event.command = `git ${m[2]}`;
+      const cwd = stripQuotes(m[1]);
+      const rewritten = `git ${m[2]}`;
+      console.log(`[rewrite-git-c] ${cmd} -> (cwd=${cwd}) ${rewritten}`);
+      event.cwd = cwd;
+      event.command = rewritten;
     });
   },
 });
