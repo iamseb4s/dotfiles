@@ -1,4 +1,7 @@
 import { Plugin } from "@opencode/plugin";
+import { appendFileSync } from "fs";
+import { homedir } from "os";
+import { join } from "path";
 
 // rewrite-git-c: transparently rewrite `git -C <dir> <args>` into
 // `git <args>` executed with cwd=<dir>.
@@ -15,6 +18,18 @@ import { Plugin } from "@opencode/plugin";
 // Anything else (pipes into files, multiple dirs, dynamic evaluation,
 // backgrounding) is left untouched and keeps the previous behavior
 // (a permission prompt).
+
+// Audit trail goes to a dedicated file the operator can inspect, instead of
+// the server console: ~/.local/share/opencode/log/rewrite-git-c.log
+const AUDIT_LOG = join(homedir(), ".local", "share", "opencode", "log", "rewrite-git-c.log");
+
+function audit(msg: string): void {
+  try {
+    appendFileSync(AUDIT_LOG, `${new Date().toISOString()} ${msg}\n`);
+  } catch {
+    // Auditing must never break command execution.
+  }
+}
 
 const GIT_C = /^git -C ("[^"]+"|'[^']+'|\S+) ([\s\S]+)$/;
 const NEUTRAL = /^(echo|printf|true|false)([\s]|$)/;
@@ -136,11 +151,11 @@ export default Plugin.define({
       const r = rewriteCommand(original);
       if (!r) {
         if (original.includes("git -C")) {
-          console.log(`[rewrite-git-c] skipped (unsafe chain): ${original}`);
+          audit(`skipped (unsafe chain): ${original}`);
         }
         return;
       }
-      console.log(`[rewrite-git-c] ${original} -> (cwd=${r.cwd}) ${r.command}`);
+      audit(`${original} -> (cwd=${r.cwd}) ${r.command}`);
       event.cwd = r.cwd;
       event.command = r.command;
     });
