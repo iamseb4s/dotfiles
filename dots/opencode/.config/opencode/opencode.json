@@ -58,6 +58,7 @@
     { "action": "shell", "resource": "du *", "effect": "allow" },
     { "action": "shell", "resource": "df *", "effect": "allow" },
     { "action": "shell", "resource": "pwd *", "effect": "allow" },
+    { "action": "shell", "resource": "cd *", "effect": "allow" },
     { "action": "shell", "resource": "whoami *", "effect": "allow" },
     { "action": "shell", "resource": "uname *", "effect": "allow" },
     { "action": "shell", "resource": "which *", "effect": "allow" },
