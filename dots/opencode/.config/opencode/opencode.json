@@ -182,10 +182,11 @@
     { "action": "shell", "resource": "find * -exec*", "effect": "ask" },
     { "action": "shell", "resource": "find * -fprint*", "effect": "ask" },
     { "action": "shell", "resource": "find * -fls*", "effect": "ask" },
-    { "action": "shell", "resource": "find * -ok*", "effect": "ask" },
-
-    { "action": "shell", "resource": "git -C *", "effect": "deny" },
-    { "action": "shell", "resource": "git --git-dir*", "effect": "deny" }
+    { "action": "shell", "resource": "find * -ok*", "effect": "ask" }
+  ],
+  "policies": [
+    { "action": "tool.use", "resource": "shell:git -C *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git --git-dir*", "effect": "deny" }
   ],
   "provider": {
     "google": {
