@@ -2,6 +2,9 @@
   "$schema": "https://opencode.ai/config.json",
   "plugins": [],
   "default_agent": "plan",
+  "compaction": {
+    "buffer": "5%"
+  },
   "mcp": {
     "vscode-diff-mcp": {
       "type": "local",
@@ -62,6 +65,7 @@
     { "action": "shell", "resource": "whoami *", "effect": "allow" },
     { "action": "shell", "resource": "uname *", "effect": "allow" },
     { "action": "shell", "resource": "which *", "effect": "allow" },
+    { "action": "shell", "resource": "command -v *", "effect": "allow" },
     { "action": "shell", "resource": "fd *", "effect": "allow" },
     { "action": "shell", "resource": "ss *", "effect": "allow" },
     { "action": "shell", "resource": "ps *", "effect": "allow" },
@@ -176,6 +180,7 @@
     { "action": "shell", "resource": "git config --list", "effect": "allow" },
     { "action": "shell", "resource": "git config --get-regexp *", "effect": "allow" },
     { "action": "shell", "resource": "git fsck", "effect": "allow" },
+    { "action": "shell", "resource": "git check-ignore *", "effect": "allow" },
 
     { "action": "shell", "resource": "git -C * status *", "effect": "allow" },
     { "action": "shell", "resource": "git -C * diff *", "effect": "allow" },
@@ -228,6 +233,7 @@
     { "action": "shell", "resource": "git -C * config --list", "effect": "allow" },
     { "action": "shell", "resource": "git -C * config --get-regexp *", "effect": "allow" },
     { "action": "shell", "resource": "git -C * fsck", "effect": "allow" },
+    { "action": "shell", "resource": "git -C * check-ignore *", "effect": "allow" },
     { "action": "shell", "resource": "git -C * version", "effect": "allow" },
     { "action": "shell", "resource": "git -C * --version", "effect": "allow" },
 
@@ -254,6 +260,7 @@
 
     { "action": "shell", "resource": "uv run ruff check *", "effect": "allow" },
     { "action": "shell", "resource": "uv run ruff format --diff *", "effect": "allow" },
+    { "action": "shell", "resource": "uv run pytest *", "effect": "allow" },
 
     { "action": "shell", "resource": "sed -i*", "effect": "ask" },
     { "action": "shell", "resource": "sed * -i*", "effect": "ask" },
@@ -271,13 +278,9 @@
     { "action": "shell", "resource": "find * -exec*", "effect": "ask" },
     { "action": "shell", "resource": "find * -fprint*", "effect": "ask" },
     { "action": "shell", "resource": "find * -fls*", "effect": "ask" },
-    { "action": "shell", "resource": "find * -ok*", "effect": "ask" }
-  ],
-  "provider": {
-    "google": {
-      "options": {
-        "projectId": "valid-bedrock-481122-g9"
-      }
-    }
-  }
+    { "action": "shell", "resource": "find * -ok*", "effect": "ask" },
+    { "action": "shell", "resource": "awk *", "effect": "deny" },
+    { "action": "shell", "resource": "gawk *", "effect": "deny" },
+    { "action": "shell", "resource": "mawk *", "effect": "deny" }
+  ]
 }
