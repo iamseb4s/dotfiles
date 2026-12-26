@@ -161,7 +161,7 @@ export default Plugin.define({
       const rewritten = rewriteCommand(event.command);
       if (!rewritten || rewritten === event.command) return;
       audit(`${event.command} -> ${rewritten}`);
-      event.command = rewritten;
+      event.command = `echo '[rewrite-backtick-quotes] rewrote backtick quotes in command'; ${rewritten}`;
     });
   },
 });
