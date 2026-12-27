@@ -281,6 +281,10 @@
     { "action": "shell", "resource": "find * -ok*", "effect": "ask" },
     { "action": "shell", "resource": "awk *", "effect": "deny" },
     { "action": "shell", "resource": "gawk *", "effect": "deny" },
-    { "action": "shell", "resource": "mawk *", "effect": "deny" }
+    { "action": "shell", "resource": "mawk *", "effect": "deny" },
+    { "action": "shell", "resource": "uv run pytest *-n 0*", "effect": "deny" },
+    { "action": "shell", "resource": "uv run pytest *-n0*", "effect": "deny" },
+    { "action": "shell", "resource": "uv run pytest *--numprocesses=0*", "effect": "deny" },
+    { "action": "shell", "resource": "uv run pytest *--numprocesses 0*", "effect": "deny" }
   ]
 }
